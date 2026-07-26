@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0e0d;
+  --color-surface: #121917;
+  --color-surface-2: #1a2320;
+  --color-line: #24302c;
+  --color-fg: #e9f1ed;
+  --color-muted: #94a39e;
+  --color-brand: #22c07a;
+  --color-brand-soft: #103326;
+  --color-gold: #e0b341;
+  --color-gold-soft: #33280d;
+  --color-danger: #ef6a5a;
+  --color-danger-soft: #331714;
+
+  /* Ethiopic-capable fonts that ship with Windows/macOS/Linux, so no webfont
+     download is needed for Amharic to render correctly. */
+  --font-sans: "Noto Sans Ethiopic", "Nyala", "Ebrima", "Abyssinica SIL",
+    system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-ink);
+    color: var(--color-fg);
+  }
+
+  ::selection {
+    background-color: var(--color-brand-soft);
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font-family: inherit;
+  }
+
+  /* Amharic sits taller than Latin; a bit more leading keeps it readable. */
+  p,
+  li,
+  label {
+    line-height: 1.7;
+  }
+}
+
+/* Printed kebele form: white paper, black ink, no app chrome. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    max-width: none !important;
+    border: none !important;
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+  }
+
+  .print-sheet * {
+    color: #000 !important;
+    border-color: #000 !important;
+  }
+}

@@ -1,0 +1,473 @@
+{
+  "meta": {
+    "name": "Guday Geday Knowledge Base",
+    "version": "0.1.0",
+    "language_note": "English fields are ground truth. All *_am fields are draft translations — flagged translation_status must be reviewed by a native Amharic speaker before production/demo use.",
+    "translation_status": "draft — needs native speaker review",
+    "schema_note": "aliases fields exist to make retrieval robust against how real users phrase things via voice (STT) or text — informal language, partial names, misspellings, and common colloquial phrasings should all be included, not just formal terms."
+  },
+  "documents": [
+    {
+      "id": "doc_national_id",
+      "name_en": "National / Kebele ID Card",
+      "name_am": "የነዋሪነት መታወቂያ",
+      "aliases_en": ["ID card", "kebele ID", "resident ID", "national ID", "my ID", "kebele card", "ID"],
+      "aliases_am": ["መታወቂያ", "የቀበሌ መታወቂያ", "ካርድ"],
+      "issued_by": "Kebele administration office",
+      "description": "Primary identity document proving residence in a specific kebele.",
+      "typical_validity": "3-5 years depending on issuance rules",
+      "notes": "Most other kebele services require this as a prerequisite document."
+    },
+    {
+      "id": "doc_birth_certificate",
+      "name_en": "Birth Certificate",
+      "name_am": "የልደት ሰርተፍኬት",
+      "aliases_en": ["birth cert", "birth record", "certificate of birth", "birth paper"],
+      "aliases_am": ["የልደት ምስክር ወረቀት", "የልደት ወረቀት"],
+      "issued_by": "Kebele / Civil registration office",
+      "description": "Official record of a person's birth details.",
+      "notes": "Often required for school enrollment, passport applications, and ID renewal for minors."
+    },
+    {
+      "id": "doc_marriage_certificate",
+      "name_en": "Marriage Certificate",
+      "name_am": "የጋብቻ ሰርተፍኬት",
+      "aliases_en": ["marriage cert", "marriage paper", "wedding certificate", "certificate of marriage"],
+      "aliases_am": ["የጋብቻ ምስክር ወረቀት"],
+      "issued_by": "Kebele / Civil registration office",
+      "description": "Official record confirming a legal marriage.",
+      "notes": "Required for family certificate applications and some inheritance/property matters."
+    },
+    {
+      "id": "doc_death_certificate",
+      "name_en": "Death Certificate",
+      "name_am": "የሞት ሰርተፍኬት",
+      "aliases_en": ["death cert", "death record", "certificate of death"],
+      "aliases_am": ["የሞት ምስክር ወረቀት"],
+      "issued_by": "Kebele / Civil registration office",
+      "description": "Official record of a person's death.",
+      "notes": "Required for inheritance, closing accounts, and family certificate updates."
+    },
+    {
+      "id": "doc_family_certificate",
+      "name_en": "Family Certificate",
+      "name_am": "የቤተሰብ ማስረጃ",
+      "aliases_en": ["family cert", "family document", "household certificate", "family status certificate"],
+      "aliases_am": ["የቤተሰብ ምስክር ወረቀት"],
+      "issued_by": "Kebele administration office",
+      "description": "Lists all members of a household and their relationship to the head of household.",
+      "notes": "Commonly needed for school enrollment, inheritance, and some banking processes."
+    },
+    {
+      "id": "doc_residence_certificate",
+      "name_en": "Residence Certificate",
+      "name_am": "የመኖሪያ ማረጋገጫ",
+      "aliases_en": ["proof of residence", "residence letter", "residency certificate", "address confirmation letter"],
+      "aliases_am": ["የነዋሪነት ማረጋገጫ ደብዳቤ", "የመኖሪያ ደብዳቤ"],
+      "issued_by": "Kebele administration office",
+      "description": "Confirms that a person currently resides at a given address within the kebele.",
+      "notes": "Frequently requested by banks, employers, schools, and other government offices."
+    },
+    {
+      "id": "doc_id_card_photo",
+      "name_en": "Passport-size Photo",
+      "name_am": "ፓስፖርት መጠን ፎቶ",
+      "aliases_en": ["ID photo", "passport photo", "2 photos", "photograph"],
+      "aliases_am": ["ፎቶ"],
+      "issued_by": "N/A — brought by applicant",
+      "description": "Recent passport-size photograph, usually 2-4 copies depending on the service.",
+      "notes": "Requirement count varies by service; check per-service required_documents for quantity."
+    },
+    {
+      "id": "doc_witness_id",
+      "name_en": "Witness ID / Guarantor ID",
+      "name_am": "የምስክር መታወቂያ",
+      "aliases_en": ["witness ID", "guarantor's ID", "sponsor ID", "witness's kebele ID"],
+      "aliases_am": ["የዋስ መታወቂያ"],
+      "issued_by": "N/A — brought by applicant's witness/guarantor",
+      "description": "A valid kebele ID belonging to a person who can vouch for the applicant, often required for new/replacement ID applications.",
+      "notes": "Usually 1-2 witnesses required, each must be a kebele resident in good standing."
+    },
+    {
+      "id": "doc_police_report",
+      "name_en": "Police Report (loss/theft)",
+      "name_am": "የፖሊስ ሪፖርት",
+      "aliases_en": ["police statement", "lost item report", "theft report", "police letter"],
+      "aliases_am": ["የፖሊስ ማስረጃ"],
+      "issued_by": "Local police station",
+      "description": "Official report confirming a lost or stolen document, required before a replacement can be issued.",
+      "notes": "Needed specifically for lost/stolen ID or certificate replacement requests."
+    },
+    {
+      "id": "doc_business_license",
+      "name_en": "Business License",
+      "name_am": "የንግድ ፈቃድ",
+      "aliases_en": ["trade license", "business permit", "commercial license"],
+      "aliases_am": ["የንግድ ፈቃድ ወረቀት"],
+      "issued_by": "Kebele / Trade bureau",
+      "description": "Permit authorizing a person or entity to operate a business at a given location.",
+      "notes": "May require a separate application at the woreda trade office in addition to the kebele."
+    },
+    {
+      "id": "doc_land_holding_certificate",
+      "name_en": "Land Holding / Ownership Certificate",
+      "name_am": "የይዞታ ማረጋገጫ ደብዳቤ",
+      "aliases_en": ["land certificate", "landholding paper", "land title", "property certificate"],
+      "aliases_am": ["የመሬት ማረጋገጫ"],
+      "issued_by": "Kebele / Land administration office",
+      "description": "Confirms rights to a piece of land or property within the kebele's jurisdiction.",
+      "notes": "Often a prerequisite for construction permits and property transfer processes."
+    },
+    {
+      "id": "doc_idle_unemployment_certificate",
+      "name_en": "Unemployment / Idle Certificate",
+      "name_am": "የስራ አጥነት ማረጋገጫ",
+      "aliases_en": ["idle certificate", "unemployment letter", "not employed certificate", "jobless certificate"],
+      "aliases_am": ["ስራ አጥ ማረጋገጫ"],
+      "issued_by": "Kebele administration office",
+      "description": "Confirms a person is currently not formally employed.",
+      "notes": "Sometimes requested for social support programs or loan applications."
+    },
+    {
+      "id": "doc_good_conduct_certificate",
+      "name_en": "Certificate of Good Conduct",
+      "name_am": "የስነምግባር ማረጋገጫ",
+      "aliases_en": ["good conduct letter", "character certificate", "conduct certificate"],
+      "aliases_am": ["የመልካም ስነምግባር ደብዳቤ"],
+      "issued_by": "Kebele administration office",
+      "description": "Confirms an individual has no known record of misconduct within the kebele.",
+      "notes": "Sometimes required for employment or visa applications alongside police clearance."
+    },
+    {
+      "id": "doc_name_change_affidavit",
+      "name_en": "Name Correction / Change Affidavit",
+      "name_am": "የስም ማስተካከያ መግለጫ",
+      "aliases_en": ["name correction form", "name change letter", "affidavit of name change"],
+      "aliases_am": ["የስም ለውጥ ማረጋገጫ"],
+      "issued_by": "Kebele administration office / notarized",
+      "description": "Formal declaration and supporting request to correct or change a name on official records.",
+      "notes": "Often requires supporting documents (birth certificate, ID) showing the discrepancy."
+    },
+    {
+      "id": "doc_bank_statement",
+      "name_en": "Bank Statement",
+      "name_am": "የባንክ መግለጫ",
+      "aliases_en": ["bank record", "account statement"],
+      "aliases_am": ["የባንክ ሂሳብ መግለጫ"],
+      "issued_by": "N/A — brought by applicant from their bank",
+      "description": "Recent statement of a person's bank account, occasionally requested for verification purposes.",
+      "notes": "Not always required — check per-service listing."
+    },
+    {
+      "id": "doc_application_fee_receipt",
+      "name_en": "Application Fee Receipt",
+      "name_am": "የክፍያ ደረሰኝ",
+      "aliases_en": ["fee receipt", "payment receipt", "proof of payment"],
+      "aliases_am": ["ደረሰኝ"],
+      "issued_by": "Kebele finance/cashier office",
+      "description": "Proof that the applicable service fee has been paid.",
+      "notes": "Fee amounts vary by service and change periodically — always verify current amount before submission."
+    }
+  ],
+  "services": [
+    {
+      "id": "svc_id_new",
+      "service_en": "New National/Kebele ID Application",
+      "service_am": "አዲስ የነዋሪነት መታወቂያ ማመልከቻ",
+      "category": "identity",
+      "aliases_en": ["get my first ID", "apply for ID", "new ID card", "I don't have an ID yet", "first time ID"],
+      "aliases_am": ["መታወቂያ ማውጣት", "አዲስ መታወቂያ", "መታወቂያ አልኖረኝም"],
+      "required_documents": ["doc_birth_certificate", "doc_id_card_photo", "doc_witness_id", "doc_application_fee_receipt"],
+      "typical_steps": [
+        "Obtain application form from kebele office",
+        "Fill form with personal details",
+        "Attach required documents and photos",
+        "Bring witness/guarantor in person",
+        "Pay application fee",
+        "Submit and wait for processing (issuance timeline varies by kebele)"
+      ],
+      "common_questions": [
+        "How many photos do I need?",
+        "Can a family member be my witness?",
+        "How long does it take to get the ID?"
+      ]
+    },
+    {
+      "id": "svc_id_renewal",
+      "service_en": "ID Renewal",
+      "service_am": "መታወቂያ እድሳት",
+      "category": "identity",
+      "aliases_en": ["renew my ID", "ID expired", "ID renewal", "update my ID", "my ID is old"],
+      "aliases_am": ["መታወቂያዬ አልቆብኛል", "መታወቂያ ማደስ", "እድሳት"],
+      "required_documents": ["doc_national_id", "doc_id_card_photo", "doc_application_fee_receipt"],
+      "typical_steps": [
+        "Bring existing (expired or expiring) ID",
+        "Fill renewal form",
+        "Attach updated photo",
+        "Pay renewal fee",
+        "Submit and collect new card on notified date"
+      ],
+      "common_questions": [
+        "Can I renew before it expires?",
+        "What if my address changed since the last ID?"
+      ]
+    },
+    {
+      "id": "svc_id_replacement_lost",
+      "service_en": "ID Replacement (Lost/Stolen)",
+      "service_am": "የጠፋ/የተሰረቀ መታወቂያ ምትክ",
+      "category": "identity",
+      "aliases_en": ["I lost my ID", "my ID was stolen", "replace lost ID", "get a new ID after losing it"],
+      "aliases_am": ["መታወቂያዬ ጠፋብኝ", "መታወቂያዬ ተሰረቀብኝ", "መታወቂያ ምትክ"],
+      "required_documents": ["doc_police_report", "doc_id_card_photo", "doc_witness_id", "doc_application_fee_receipt"],
+      "typical_steps": [
+        "File a police report for the lost/stolen ID",
+        "Bring police report to kebele office",
+        "Fill replacement application form",
+        "Provide witness and new photo",
+        "Pay replacement fee",
+        "Submit and wait for new card"
+      ],
+      "common_questions": [
+        "Do I need to report to the police first?",
+        "Is the replacement fee different from renewal?"
+      ]
+    },
+    {
+      "id": "svc_residence_certificate",
+      "service_en": "Residence Certificate Issuance",
+      "service_am": "የመኖሪያ ማረጋገጫ ደብዳቤ ማውጣት",
+      "category": "residency",
+      "aliases_en": ["proof of address", "residence letter", "confirm where I live", "address verification letter"],
+      "aliases_am": ["የመኖሪያ ማረጋገጫ", "አድራሻ ማረጋገጫ"],
+      "required_documents": ["doc_national_id", "doc_application_fee_receipt"],
+      "typical_steps": [
+        "Bring valid kebele ID",
+        "Request residence certificate at kebele office",
+        "Pay applicable fee",
+        "Collect signed/stamped certificate same day or next visit"
+      ],
+      "common_questions": [
+        "Can someone else collect it for me?",
+        "How long is the certificate valid for?"
+      ]
+    },
+    {
+      "id": "svc_family_certificate",
+      "service_en": "Family Certificate Issuance",
+      "service_am": "የቤተሰብ ማስረጃ ማውጣት",
+      "category": "family",
+      "aliases_en": ["family document", "household listing", "who is in my family officially", "family status letter"],
+      "aliases_am": ["የቤተሰብ ማስረጃ", "የቤተሰብ ዝርዝር"],
+      "required_documents": ["doc_national_id", "doc_marriage_certificate", "doc_birth_certificate", "doc_application_fee_receipt"],
+      "typical_steps": [
+        "Bring ID of head of household",
+        "Bring marriage certificate (if applicable) and birth certificates of dependents",
+        "Fill family certificate request form",
+        "Pay fee",
+        "Collect certificate"
+      ],
+      "common_questions": [
+        "Does this include adult children still living at home?",
+        "What if a family member doesn't have a birth certificate?"
+      ]
+    },
+    {
+      "id": "svc_birth_registration",
+      "service_en": "Birth Registration / Certificate Issuance",
+      "service_am": "የልደት ምዝገባ",
+      "category": "vital_records",
+      "aliases_en": ["register a birth", "get birth certificate", "new baby paperwork", "birth cert for my child"],
+      "aliases_am": ["ልደት መመዝገብ", "የልደት ወረቀት ማውጣት"],
+      "required_documents": ["doc_national_id", "doc_marriage_certificate", "doc_application_fee_receipt"],
+      "typical_steps": [
+        "Bring parents' IDs",
+        "Bring marriage certificate if applicable",
+        "Provide hospital/birth attendant confirmation if available",
+        "Fill birth registration form",
+        "Pay fee and receive certificate"
+      ],
+      "common_questions": [
+        "What's the deadline for registering a birth?",
+        "What if the birth wasn't in a hospital?"
+      ]
+    },
+    {
+      "id": "svc_marriage_registration",
+      "service_en": "Marriage Registration / Certificate Issuance",
+      "service_am": "የጋብቻ ምዝገባ",
+      "category": "vital_records",
+      "aliases_en": ["register marriage", "get married officially", "marriage certificate application"],
+      "aliases_am": ["ጋብቻ መመዝገብ", "የጋብቻ ወረቀት ማውጣት"],
+      "required_documents": ["doc_national_id", "doc_witness_id", "doc_application_fee_receipt"],
+      "typical_steps": [
+        "Both parties bring valid ID",
+        "Bring two witnesses with valid ID",
+        "Fill marriage registration form",
+        "Pay fee",
+        "Receive marriage certificate"
+      ],
+      "common_questions": [
+        "Do both people need to be present?",
+        "Can witnesses be family members?"
+      ]
+    },
+    {
+      "id": "svc_death_registration",
+      "service_en": "Death Registration / Certificate Issuance",
+      "service_am": "የሞት ምዝገባ",
+      "category": "vital_records",
+      "aliases_en": ["register a death", "get death certificate", "report someone passed away"],
+      "aliases_am": ["ሞት መመዝገብ", "የሞት ወረቀት ማውጣት"],
+      "required_documents": ["doc_national_id", "doc_application_fee_receipt"],
+      "typical_steps": [
+        "Bring deceased's ID and reporting family member's ID",
+        "Provide medical/hospital confirmation if available",
+        "Fill death registration form",
+        "Pay fee and receive certificate"
+      ],
+      "common_questions": [
+        "Who is allowed to report a death?",
+        "Is there a time limit to register?"
+      ]
+    },
+    {
+      "id": "svc_business_license_kebele",
+      "service_en": "Kebele-level Business License Support Letter",
+      "service_am": "የንግድ ፈቃድ ድጋፍ ደብዳቤ",
+      "category": "business",
+      "aliases_en": ["start a small business", "get business permit letter", "trade license support", "shop license"],
+      "aliases_am": ["የንግድ ፈቃድ", "ሱቅ ፈቃድ"],
+      "required_documents": ["doc_national_id", "doc_residence_certificate", "doc_application_fee_receipt"],
+      "typical_steps": [
+        "Bring ID and proof of business location",
+        "Request kebele support letter for trade license",
+        "Take support letter to woreda trade office for full license",
+        "Pay applicable kebele fee"
+      ],
+      "common_questions": [
+        "Does the kebele issue the full license or just a support letter?",
+        "What's the next office I need to go to?"
+      ]
+    },
+    {
+      "id": "svc_land_holding_certificate",
+      "service_en": "Land Holding Certificate Support",
+      "service_am": "የይዞታ ማረጋገጫ ድጋፍ",
+      "category": "land_property",
+      "aliases_en": ["land papers", "prove I own this land", "land certificate request", "property papers"],
+      "aliases_am": ["የመሬት ወረቀት", "ይዞታ ማረጋገጫ"],
+      "required_documents": ["doc_national_id", "doc_application_fee_receipt"],
+      "typical_steps": [
+        "Bring ID and any existing land-related documents",
+        "Kebele verifies holding within its records",
+        "Fill land holding request form",
+        "Pay fee",
+        "Receive certificate or referral to woreda land office if needed"
+      ],
+      "common_questions": [
+        "What if my land isn't in the kebele's records yet?",
+        "Do I need a surveyor first?"
+      ]
+    },
+    {
+      "id": "svc_idle_certificate",
+      "service_en": "Unemployment / Idle Certificate Issuance",
+      "service_am": "የስራ አጥነት ማረጋገጫ ማውጣት",
+      "category": "social_support",
+      "aliases_en": ["prove I'm unemployed", "idle certificate", "not working certificate"],
+      "aliases_am": ["ስራ አጥ ማረጋገጫ"],
+      "required_documents": ["doc_national_id", "doc_application_fee_receipt"],
+      "typical_steps": [
+        "Bring valid ID",
+        "Fill idle/unemployment certificate request",
+        "Pay fee",
+        "Collect certificate"
+      ],
+      "common_questions": [
+        "How long is this certificate valid?",
+        "Will this affect future employment records?"
+      ]
+    },
+    {
+      "id": "svc_good_conduct_certificate",
+      "service_en": "Certificate of Good Conduct Issuance",
+      "service_am": "የስነምግባር ማረጋገጫ ማውጣት",
+      "category": "verification",
+      "aliases_en": ["character reference letter", "good conduct certificate", "clean record letter from kebele"],
+      "aliases_am": ["የመልካም ስነምግባር ደብዳቤ"],
+      "required_documents": ["doc_national_id", "doc_witness_id", "doc_application_fee_receipt"],
+      "typical_steps": [
+        "Bring ID",
+        "Provide witness(es) if required by the office",
+        "Fill request form",
+        "Pay fee",
+        "Collect certificate"
+      ],
+      "common_questions": [
+        "Is this the same as police clearance?",
+        "How is this different from a police clearance certificate?"
+      ]
+    },
+    {
+      "id": "svc_name_correction",
+      "service_en": "Name Correction on Official Records",
+      "service_am": "በይፋዊ መዝገብ ላይ የስም ማስተካከያ",
+      "category": "records_correction",
+      "aliases_en": ["fix spelling of my name", "name is wrong on my ID", "correct my name", "name mismatch"],
+      "aliases_am": ["ስሜ ተሳስቷል", "ስም ማስተካከያ"],
+      "required_documents": ["doc_name_change_affidavit", "doc_birth_certificate", "doc_national_id", "doc_application_fee_receipt"],
+      "typical_steps": [
+        "Bring current ID showing the incorrect name",
+        "Bring birth certificate or other proof of correct name",
+        "Fill and, if required, notarize name correction affidavit",
+        "Submit to kebele office",
+        "Pay fee and wait for corrected records/ID"
+      ],
+      "common_questions": [
+        "Do I need a lawyer for this?",
+        "Will I need a new ID card after this is approved?"
+      ]
+    },
+    {
+      "id": "svc_change_of_address",
+      "service_en": "Change of Address / Kebele Transfer",
+      "service_am": "አድራሻ ለውጥ / የቀበሌ ዝውውር",
+      "category": "residency",
+      "aliases_en": ["I moved", "update my address", "transfer to new kebele", "change my kebele", "moved to a new house"],
+      "aliases_am": ["ቤት ቀይሬያለሁ", "አድራሻ ቀይሬያለሁ", "ቀበሌ ዝውውር"],
+      "required_documents": ["doc_national_id", "doc_residence_certificate", "doc_application_fee_receipt"],
+      "typical_steps": [
+        "Obtain a transfer/clearance letter from the old kebele",
+        "Bring letter, ID, and new address proof to the new kebele",
+        "Fill transfer registration form",
+        "Pay applicable fee",
+        "Receive updated residence record and, if needed, updated ID"
+      ],
+      "common_questions": [
+        "Do I need to go to my old kebele first?",
+        "How long does the transfer take?"
+      ]
+    },
+    {
+      "id": "svc_bank_reference_letter",
+      "service_en": "Bank/Loan Reference Support Letter",
+      "service_am": "የባንክ/ብድር ድጋፍ ደብዳቤ",
+      "category": "financial_support",
+      "aliases_en": ["letter for bank loan", "kebele support letter for bank", "reference letter for credit"],
+      "aliases_am": ["ለባንክ ድጋፍ ደብዳቤ"],
+      "required_documents": ["doc_national_id", "doc_residence_certificate", "doc_bank_statement", "doc_application_fee_receipt"],
+      "typical_steps": [
+        "Bring ID and residence certificate",
+        "Bring bank's request letter or form if provided",
+        "Fill kebele support letter request",
+        "Pay fee",
+        "Collect signed/stamped letter"
+      ],
+      "common_questions": [
+        "Does the kebele guarantee the loan or just confirm residency?",
+        "How long is the letter valid for the bank's purposes?"
+      ]
+    }
+  ]
+}
